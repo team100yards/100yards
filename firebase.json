@@ -1,0 +1,38 @@
+{
+  "hosting": {
+    "target": "main",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "firestore.rules",
+      "firestore.indexes.json",
+      "storage.rules",
+      "HOW-TO-DEPLOY.md",
+      "firebase-debug.log"
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "100 Yards",
+        "supportEmail": "benbilmem0029@gmail.com",
+        "authorizedRedirectUris": [
+          "https://team100yards.firebaseapp.com/__/auth/handler",
+          "https://100yards.web.app/__/auth/handler",
+          "https://team100yards.github.io/__/auth/handler",
+          "http://localhost:5000/__/auth/handler"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "team100yards"
+  },
+  "targets": {
+    "team100yards": {
+      "hosting": {
+        "main": [
+          "100yards"
+        ]
+      }
+    }
+  }
+}

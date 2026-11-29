@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — 100 Yards</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="suite-copyright.css">
+<script src="config.js"></script>
+<script src="firebase-config.js"></script>
+<style>
+  .admin-wrap {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .admin-card {
+    background: var(--surface, #fff);
+    border: 1px solid rgba(20, 42, 29, 0.12);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 20px rgba(10, 26, 17, 0.06);
+  }
+  .admin-card h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1.45rem;
+  }
+  .admin-sub {
+    color: var(--ink-soft, #4b5c52);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 0.96rem;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--turf-dark, #142a1d);
+  }
+  .field input {
+    padding: 10px 12px;
+    border: 1px solid rgba(20, 42, 29, 0.22);
+    border-radius: 8px;
+    font-size: 0.96rem;
+    font-family: inherit;
+    background: #fff;
+  }
+  .field input:focus {
+    outline: 2px solid var(--turf, #1b5e20);
+    border-color: transparent;
+  }
+  .logo-preview-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 16px;
+  }
+  .logo-preview-box {
+    width: 96px;
+    height: 96px;
+    border-radius: 14px;
+    border: 2px dashed rgba(20, 42, 29, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f1e6;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .logo-preview-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .admin-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: #142a1d;
+    color: #f5f1e6;
+    margin-bottom: 24px;
+  }
+  .status-banner {
+    display: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  .status-banner.ok {
+    display: block;
+    background: #e6f4ea;
+    color: #137333;
+    border: 1px solid #a8dab5;
+  }
+  .status-banner.err {
+    display: block;
+    background: #fce8e6;
+    color: #b3261e;
+    border: 1px solid #f2b8b5;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .video-preview-wrap {
+    margin-top: 16px;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    max-width: 480px;
+    background: #0d1a12;
+  }
+  .video-preview-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="logo.png" alt="100 Yards logo">
+      <span class="brand-name">100 Yards</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="academy.html">Academy</a>
+      <a href="team.html">Match Center</a>
+      <a href="resources.html">Resources</a>
+      <a href="index.html#about">About</a>
+      <a href="contact.html" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding: 48px 0;">
+    <div class="hero-inner">
+      <span class="eyebrow">Site Management</span>
+      <h1>100 Yards Admin Panel</h1>
+      <p class="lede">Update your logo, resource links, featured video link, and contact details live across the website.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container admin-wrap">
+      <div id="status-banner" class="status-banner" role="status"></div>
+
+      <!-- Login View -->
+      <div id="auth-view" class="admin-card">
+        <h2>Admin Sign In</h2>
+        <p class="admin-sub">Sign in with your authorized 100 Yards Google account or Email &amp; Password.</p>
+
+        <div class="btn-row" style="margin-bottom: 20px;">
+          <button id="btn-google" type="button" class="btn btn-primary">Sign in with Google</button>
+        </div>
+
+        <form id="email-login-form" class="form-grid" style="max-width: 560px;">
+          <div class="field">
+            <label for="login-email">Admin Email</label>
+            <input id="login-email" type="email" autocomplete="email" placeholder="team100yards@gmail.com" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+          </div>
+          <div class="btn-row" style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-dark">Sign in with Email</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Unauthorized View -->
+      <div id="unauth-view" class="admin-card" style="display: none;">
+        <h2>Access Restricted</h2>
+        <p class="admin-sub" id="unauth-msg">This account is not authorized to edit 100 Yards settings.</p>
+        <button id="btn-signout-unauth" type="button" class="btn btn-dark">Sign Out</button>
+      </div>
+
+      <!-- Admin Dashboard -->
+      <div id="dashboard-view" style="display: none;">
+        <div class="admin-bar">
+          <div>
+            <strong>Signed in as:</strong> <span id="admin-user-email"></span>
+          </div>
+          <button id="btn-signout" type="button" class="btn btn-ghost" style="padding: 8px 16px;">Sign Out</button>
+        </div>
+
+        <form id="settings-form">
+          <!-- 1. Logo / Profile Image -->
+          <div class="admin-card">
+            <h2>1. Website Logo / Profile Image</h2>
+            <p class="admin-sub">Upload a new logo image (PNG, JPG, WebP, or SVG under 5 MB) or paste an image URL.</p>
+            <div class="logo-preview-row">
+              <div class="logo-preview-box">
+                <img id="logo-preview" src="logo.png" alt="Current logo preview">
+              </div>
+              <div style="flex: 1; min-width: 240px;">
+                <div class="field" style="margin-bottom: 12px;">
+                  <label for="logo-file">Upload New Image File</label>
+                  <input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+                </div>
+                <div class="btn-row">
+                  <button id="btn-upload-logo" type="button" class="btn btn-primary">Upload Logo</button>
+                  <button id="btn-reset-logo" type="button" class="btn btn-dark">Reset to Default (logo.png)</button>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="LOGO_URL">Active Logo URL</label>
+              <input id="LOGO_URL" name="LOGO_URL" type="text" placeholder="logo.png or https://...">
+            </div>
+          </div>
+
+          <!-- 2. Resources & App Links -->
+          <div class="admin-card">
+            <h2>2. Resources &amp; App Links</h2>
+            <p class="admin-sub">Control where your Software, Match Center, and Resource buttons point.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="COACH_APP_URL">Coach Management System URL</label>
+                <input id="COACH_APP_URL" name="COACH_APP_URL" type="url" placeholder="https://coachmanagementsystem.web.app">
+              </div>
+              <div class="field">
+                <label for="EVENT_APP_URL">Event Managing System URL</label>
+                <input id="EVENT_APP_URL" name="EVENT_APP_URL" type="url" placeholder="https://football-event-managing-system.web.app">
+              </div>
+              <div class="field">
+                <label for="SCORES_URL">Live Scores URL</label>
+                <input id="SCORES_URL" name="SCORES_URL" type="url">
+              </div>
+              <div class="field">
+                <label for="FIXTURES_URL">Fixtures URL</label>
+                <input id="FIXTURES_URL" name="FIXTURES_URL" type="url">
+              </div>
+              <div class="field">
+                <label for="SQUADS_URL">Squads URL</label>
+                <input id="SQUADS_URL" name="SQUADS_URL" type="url">
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Featured Video Link -->
+          <div class="admin-card">
+            <h2>3. Featured Video Link (Resources Page)</h2>
+            <p class="admin-sub">Paste a YouTube Video ID or full YouTube URL, plus the title shown on the Resources page.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="FEATURED_VIDEO_ID">YouTube Video ID or URL</label>
+                <input id="FEATURED_VIDEO_ID" name="FEATURED_VIDEO_ID" type="text" placeholder="HQSjogAmUxQ or https://youtu.be/...">
+              </div>
+              <div class="field">
+                <label for="FEATURED_VIDEO_TITLE">Video Title</label>
+                <input id="FEATURED_VIDEO_TITLE" name="FEATURED_VIDEO_TITLE" type="text" placeholder="PLAYER TRACKING SYSTEM">
+              </div>
+            </div>
+            <div class="video-preview-wrap">
+              <iframe id="admin-video-preview" title="Featured Video Preview" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <!-- 4. Contact & Social Links -->
+          <div class="admin-card">
+            <h2>4. Contact &amp; Social Links</h2>
+            <p class="admin-sub">Update contact details and social channel links across the footer and pages.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="EMAIL">Email</label>
+                <input id="EMAIL" name="EMAIL" type="email">
+              </div>
+              <div class="field">
+                <label for="PHONE">Phone</label>
+                <input id="PHONE" name="PHONE" type="text">
+              </div>
+              <div class="field">
+                <label for="INSTAGRAM_URL">Instagram URL</label>
+                <input id="INSTAGRAM_URL" name="INSTAGRAM_URL" type="url">
+              </div>
+              <div class="field">
+                <label for="YOUTUBE_URL">YouTube Channel URL</label>
+                <input id="YOUTUBE_URL" name="YOUTUBE_URL" type="url">
+              </div>
+              <div class="field">
+                <label for="FACEBOOK_URL">Facebook URL</label>
+                <input id="FACEBOOK_URL" name="FACEBOOK_URL" type="url">
+              </div>
+              <div class="field">
+                <label for="X_URL">X (Twitter) URL</label>
+                <input id="X_URL" name="X_URL" type="url">
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-save" type="submit" class="btn btn-primary">Save All Changes</button>
+            <a href="index.html" class="btn btn-dark">View Website</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <span class="app-copyright suite-copyright-trigger">&copy; <span id="year">2026</span> <strong class="copy-brand suite-copyright-brand-link">100 Yards</strong>. All Rights Reserved.</span>
+    <span>100 YARDS ADMIN</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="suite-copyright.js"></script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+  import {
+    getAuth,
+    onAuthStateChanged,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signInWithEmailAndPassword,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+  import {
+    getStorage,
+    ref,
+    uploadBytes,
+    getDownloadURL
+  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
+
+  const ADMIN_EMAILS = ["benbilmem0029@gmail.com", "team100yards@gmail.com"];
+  const CONFIG_FIELDS = [
+    "LOGO_URL",
+    "COACH_APP_URL",
+    "EVENT_APP_URL",
+    "SCORES_URL",
+    "FIXTURES_URL",
+    "SQUADS_URL",
+    "FEATURED_VIDEO_ID",
+    "FEATURED_VIDEO_TITLE",
+    "EMAIL",
+    "PHONE",
+    "INSTAGRAM_URL",
+    "YOUTUBE_URL",
+    "FACEBOOK_URL",
+    "X_URL"
+  ];
+
+  const app = initializeApp(window.FIREBASE_CONFIG);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const storage = getStorage(app);
+
+  const authView = document.getElementById("auth-view");
+  const unauthView = document.getElementById("unauth-view");
+  const dashboardView = document.getElementById("dashboard-view");
+  const statusBanner = document.getElementById("status-banner");
+  const adminEmailEl = document.getElementById("admin-user-email");
+  const unauthMsg = document.getElementById("unauth-msg");
+  const logoPreview = document.getElementById("logo-preview");
+  const logoInput = document.getElementById("LOGO_URL");
+  const videoInput = document.getElementById("FEATURED_VIDEO_ID");
+  const videoPreview = document.getElementById("admin-video-preview");
+
+  function showStatus(msg, isError = false) {
+    statusBanner.textContent = msg;
+    statusBanner.className = "status-banner " + (isError ? "err" : "ok");
+  }
+
+  function clearStatus() {
+    statusBanner.textContent = "";
+    statusBanner.className = "status-banner";
+  }
+
+  function getYouTubeEmbedUrl(input) {
+    if (!input) return "https://www.youtube.com/embed/HQSjogAmUxQ?rel=0";
+    const trimmed = String(input).trim();
+    const match = trimmed.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/);
+    const videoId = match && match[1] ? match[1] : trimmed;
+    return "https://www.youtube.com/embed/" + videoId + "?rel=0";
+  }
+
+  function syncPreviews() {
+    const logoVal = (logoInput.value || "").trim();
+    logoPreview.src = logoVal || "logo.png";
+    videoPreview.src = getYouTubeEmbedUrl(videoInput.value);
+  }
+
+  logoInput.addEventListener("input", syncPreviews);
+  videoInput.addEventListener("input", syncPreviews);
+
+  async function loadFormValues() {
+    const defaults = window.CONFIG || {};
+    let live = {};
+    try {
+      const snap = await getDoc(doc(db, "siteConfig", "main"));
+      if (snap.exists()) live = snap.data();
+    } catch (err) {
+      showStatus("Could not load live Firestore config (" + err.message + "). Showing defaults.", true);
+    }
+
+    CONFIG_FIELDS.forEach((field) => {
+      const el = document.getElementById(field);
+      if (!el) return;
+      el.value = live[field] || defaults[field] || (field === "LOGO_URL" ? "logo.png" : "");
+    });
+    syncPreviews();
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    clearStatus();
+    if (!user) {
+      authView.style.display = "block";
+      unauthView.style.display = "none";
+      dashboardView.style.display = "none";
+      return;
+    }
+
+    const email = (user.email || "").toLowerCase();
+    if (!user.emailVerified || !ADMIN_EMAILS.includes(email)) {
+      authView.style.display = "none";
+      unauthView.style.display = "block";
+      dashboardView.style.display = "none";
+      unauthMsg.textContent = `Signed in as ${user.email || "unknown"}, which is not in the authorized admin list.`;
+      return;
+    }
+
+    authView.style.display = "none";
+    unauthView.style.display = "none";
+    dashboardView.style.display = "block";
+    adminEmailEl.textContent = user.email;
+    await loadFormValues();
+  });
+
+  document.getElementById("btn-google").addEventListener("click", async () => {
+    clearStatus();
+    try {
+      await signInWithPopup(auth, new GoogleAuthProvider());
+    } catch (err) {
+      showStatus("Google Sign-In failed: " + err.message, true);
+    }
+  });
+
+  document.getElementById("email-login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearStatus();
+    const email = document.getElementById("login-email").value.trim();
+    const password = document.getElementById("login-password").value;
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+    } catch (err) {
+      showStatus("Email Sign-In failed: " + err.message, true);
+    }
+  });
+
+  const doSignOut = () => signOut(auth);
+  document.getElementById("btn-signout").addEventListener("click", doSignOut);
+  document.getElementById("btn-signout-unauth").addEventListener("click", doSignOut);
+
+  document.getElementById("btn-reset-logo").addEventListener("click", () => {
+    logoInput.value = "logo.png";
+    syncPreviews();
+    showStatus("Logo URL reset to logo.png. Click 'Save All Changes' to publish.");
+  });
+
+  document.getElementById("btn-upload-logo").addEventListener("click", async () => {
+    const fileInput = document.getElementById("logo-file");
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) {
+      showStatus("Please choose an image file first.", true);
+      return;
+    }
+    if (file.size >= 5 * 1024 * 1024) {
+      showStatus("Image must be smaller than 5 MB.", true);
+      return;
+    }
+    const btn = document.getElementById("btn-upload-logo");
+    btn.disabled = true;
+    btn.textContent = "Uploading...";
+    try {
+      const ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const storageRef = ref(storage, `site/logo-${Date.now()}.${ext}`);
+      await uploadBytes(storageRef, file, { contentType: file.type });
+      const url = await getDownloadURL(storageRef);
+      logoInput.value = url;
+      syncPreviews();
+      showStatus("Logo uploaded! Click 'Save All Changes' to make it live on the website.");
+    } catch (err) {
+      showStatus("Upload failed: " + err.message, true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Upload Logo";
+    }
+  });
+
+  document.getElementById("settings-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearStatus();
+    const btn = document.getElementById("btn-save");
+    btn.disabled = true;
+    btn.textContent = "Saving...";
+    try {
+      const payload = {
+        updatedAt: serverTimestamp(),
+        updatedBy: auth.currentUser.email || "admin"
+      };
+      CONFIG_FIELDS.forEach((field) => {
+        const el = document.getElementById(field);
+        if (el) payload[field] = el.value.trim();
+      });
+      if (payload.EVENT_APP_URL) {
+        payload.APP_URL = payload.EVENT_APP_URL;
+      }
+      await setDoc(doc(db, "siteConfig", "main"), payload, { merge: true });
+      showStatus("Saved! Your changes are now live across the website.");
+    } catch (err) {
+      showStatus("Save failed: " + err.message, true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Save All Changes";
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: siteConfig
+    // Document ID: main (singleton configuration document)
+    // Access: Public get (for website rendering), no list, admin-only create/update, no delete
+    // Fields:
+    //   - COACH_APP_URL: string (optional, max 1000 chars)
+    //   - EVENT_APP_URL: string (optional, max 1000 chars)
+    //   - APP_URL: string (optional, max 1000 chars)
+    //   - SCORES_URL: string (optional, max 1000 chars)
+    //   - FIXTURES_URL: string (optional, max 1000 chars)
+    //   - SQUADS_URL: string (optional, max 1000 chars)
+    //   - FEATURED_VIDEO_ID: string (optional, max 1000 chars)
+    //   - FEATURED_VIDEO_TITLE: string (optional, max 1000 chars)
+    //   - EMAIL: string (optional, max 1000 chars)
+    //   - PHONE: string (optional, max 1000 chars)
+    //   - INSTAGRAM_URL: string (optional, max 1000 chars)
+    //   - YOUTUBE_URL: string (optional, max 1000 chars)
+    //   - FACEBOOK_URL: string (optional, max 1000 chars)
+    //   - X_URL: string (optional, max 1000 chars)
+    //   - LOGO_URL: string (optional, max 1000 chars)
+    //   - updatedAt: timestamp | string (optional, string max 1000 chars)
+    //   - updatedBy: string (optional, max 1000 chars)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the user is a verified admin
+    function isAdmin() {
+      return isAuthenticated() &&
+             request.auth.token.email_verified == true &&
+             request.auth.token.email in [
+               'benbilmem0029@gmail.com',
+               'team100yards@gmail.com'
+             ];
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate optional string field (if present, must be string and within max length)
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) ||
+             (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    // Validate optional timestamp or string field (for updatedAt)
+    function isValidOptionalTimestampOrString(data, field, maxLen) {
+      return !(field in data) ||
+             data[field] is timestamp ||
+             (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidSiteConfig(data) {
+      let allowedFields = [
+        'COACH_APP_URL',
+        'EVENT_APP_URL',
+        'APP_URL',
+        'SCORES_URL',
+        'FIXTURES_URL',
+        'SQUADS_URL',
+        'FEATURED_VIDEO_ID',
+        'FEATURED_VIDEO_TITLE',
+        'EMAIL',
+        'PHONE',
+        'INSTAGRAM_URL',
+        'YOUTUBE_URL',
+        'FACEBOOK_URL',
+        'X_URL',
+        'LOGO_URL',
+        'updatedAt',
+        'updatedBy'
+      ];
+
+      return hasOnlyAllowedFields(data, allowedFields) &&
+             isValidOptionalString(data, 'COACH_APP_URL', 1000) &&
+             isValidOptionalString(data, 'EVENT_APP_URL', 1000) &&
+             isValidOptionalString(data, 'APP_URL', 1000) &&
+             isValidOptionalString(data, 'SCORES_URL', 1000) &&
+             isValidOptionalString(data, 'FIXTURES_URL', 1000) &&
+             isValidOptionalString(data, 'SQUADS_URL', 1000) &&
+             isValidOptionalString(data, 'FEATURED_VIDEO_ID', 1000) &&
+             isValidOptionalString(data, 'FEATURED_VIDEO_TITLE', 1000) &&
+             isValidOptionalString(data, 'EMAIL', 1000) &&
+             isValidOptionalString(data, 'PHONE', 1000) &&
+             isValidOptionalString(data, 'INSTAGRAM_URL', 1000) &&
+             isValidOptionalString(data, 'YOUTUBE_URL', 1000) &&
+             isValidOptionalString(data, 'FACEBOOK_URL', 1000) &&
+             isValidOptionalString(data, 'X_URL', 1000) &&
+             isValidOptionalString(data, 'LOGO_URL', 1000) &&
+             isValidOptionalTimestampOrString(data, 'updatedAt', 1000) &&
+             isValidOptionalString(data, 'updatedBy', 1000);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /siteConfig/{docId} {
+      // Public website can fetch the singleton 'main' config document
+      allow get: if docId == 'main';
+      allow list: if false;
+
+      // Only verified admins can create or update the 'main' config document
+      allow create: if docId == 'main' &&
+                       isAdmin() &&
+                       isValidSiteConfig(request.resource.data);
+      allow update: if docId == 'main' &&
+                       isAdmin() &&
+                       isValidSiteConfig(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Default deny for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
