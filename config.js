@@ -22,7 +22,7 @@ window.CONFIG = {
   FEATURED_VIDEO_TITLE: "PLAYER TRACKING SYSTEM ⚽️ Built by coaches, for coaches.",
   
   // Contact & Social Links
-  EMAIL: "100yards@proton.me",
+  EMAIL: "team100yards@gmail.com",
   PHONE: "+91 99064 55143",
   INSTAGRAM_URL: "https://www.instagram.com/team100yards/",
   YOUTUBE_URL: "https://www.youtube.com/@team100yards",

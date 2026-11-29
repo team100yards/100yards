@@ -1,0 +1,297 @@
+/* ==========================================================================
+   100 Yards Suite — Universal Copyright & Legal Notice Modal
+   Light Cream + Forest Green + Gold Theme
+   ========================================================================== */
+
+.suite-copyright-trigger {
+  cursor: pointer;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+.suite-copyright-trigger:hover {
+  opacity: 0.9;
+}
+.suite-copyright-brand-link {
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: rgba(215, 167, 77, 0.65);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.suite-copyright-brand-link:hover {
+  color: #d7a74d;
+  text-decoration-color: #d7a74d;
+}
+
+.cms-copyright-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2500000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 42, 29, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.cms-copyright-backdrop.open {
+  display: flex;
+}
+
+.cms-copyright-dialog {
+  width: min(680px, 100%);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: #fffefa;
+  color: #142420;
+  border: 1px solid #dfe5dc;
+  border-radius: 20px;
+  box-shadow: 0 24px 64px rgba(20, 42, 29, 0.28);
+  overflow: hidden;
+  animation: suiteCopyrightIn 0.18s ease-out;
+}
+
+@keyframes suiteCopyrightIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cms-copyright-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+  background: linear-gradient(135deg, #173f35 0%, #10332a 100%);
+  color: #f5f1e6;
+  border-bottom: 2px solid #d7a74d;
+}
+
+.cms-copyright-badge-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(215, 167, 77, 0.18);
+  border: 1px solid rgba(215, 167, 77, 0.45);
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.cms-copyright-title {
+  font-family: 'Manrope', 'Oswald', -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fffefa;
+}
+
+.cms-copyright-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #d7a74d;
+}
+
+.cms-copyright-close-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 254, 250, 0.2);
+  background: rgba(255, 254, 250, 0.08);
+  color: #fffefa;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.cms-copyright-close-btn:hover {
+  background: rgba(215, 167, 77, 0.25);
+  border-color: #d7a74d;
+}
+
+.cms-copyright-body {
+  padding: 20px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cms-copyright-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: #f7efd9;
+  border: 1px solid #ead8a8;
+  border-radius: 14px;
+}
+
+.cms-copyright-hero-icon {
+  font-size: 28px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.cms-copyright-hero-headline {
+  font-family: 'Manrope', -apple-system, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #173f35;
+  margin-bottom: 4px;
+}
+
+.cms-copyright-hero-text {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #32443b;
+}
+
+.cms-copyright-sec-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4a5b52;
+}
+
+.cms-copyright-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.cms-copyright-mod-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  background: #f4f3ec;
+  border: 1px solid #dfe5dc;
+  border-radius: 12px;
+}
+
+.cms-copyright-mod-item .mod-icon {
+  font-size: 18px;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.cms-copyright-mod-item strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #173f35;
+}
+
+.cms-copyright-mod-item span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #4a5b52;
+}
+
+.cms-copyright-legal-box {
+  padding: 14px 16px;
+  background: #f8faf6;
+  border: 1px solid #dfe5dc;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #2c3e35;
+}
+
+.cms-copyright-legal-box p {
+  margin: 0 0 8px;
+  color: #2c3e35;
+}
+
+.cms-copyright-legal-box p:last-child {
+  margin-bottom: 0;
+}
+
+.cms-copyright-legal-box strong {
+  color: #173f35;
+}
+
+.cms-copyright-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.cms-copyright-meta-item {
+  padding: 10px 12px;
+  background: #f4f3ec;
+  border: 1px solid #dfe5dc;
+  border-radius: 10px;
+}
+
+.cms-copyright-meta-item .meta-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #62766a;
+  margin-bottom: 3px;
+}
+
+.cms-copyright-meta-item .meta-val {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #142420;
+  word-break: break-word;
+}
+
+.cms-copyright-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 22px;
+  background: #f4f3ec;
+  border-top: 1px solid #dfe5dc;
+}
+
+.cms-copyright-footer-brand {
+  font-size: 12.5px;
+  color: #4a5b52;
+}
+
+.cms-copyright-footer-brand strong {
+  color: #173f35;
+}
+
+.cms-copyright-ok-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid #173f35;
+  background: #173f35;
+  color: #fffefa;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.cms-copyright-ok-btn:hover {
+  background: #10332a;
+  transform: translateY(-1px);
+}
