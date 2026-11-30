@@ -25,7 +25,7 @@ service cloud.firestore {
     //   - YOUTUBE_URL: string (optional, max 1000 chars)
     //   - FACEBOOK_URL: string (optional, max 1000 chars)
     //   - X_URL: string (optional, max 1000 chars)
-    //   - LOGO_URL: string (optional, max 1000 chars)
+    //   - LOGO_URL: string (optional, max 250000 chars; supports URLs or compressed base64 data URLs)
     //   - updatedAt: timestamp | string (optional, string max 1000 chars)
     //   - updatedBy: string (optional, max 1000 chars)
     //
@@ -108,7 +108,7 @@ service cloud.firestore {
              isValidOptionalString(data, 'YOUTUBE_URL', 1000) &&
              isValidOptionalString(data, 'FACEBOOK_URL', 1000) &&
              isValidOptionalString(data, 'X_URL', 1000) &&
-             isValidOptionalString(data, 'LOGO_URL', 1000) &&
+             isValidOptionalString(data, 'LOGO_URL', 250000) &&
              isValidOptionalTimestampOrString(data, 'updatedAt', 1000) &&
              isValidOptionalString(data, 'updatedBy', 1000);
     }
